@@ -1,47 +1,79 @@
-# kubriX - internal developer platform
+# kubriX - Internal Developer Platform distribution
 
-> kubriX is a curated, opinionated, yet highly flexible Internal Developer Platform (IDP) distribution, build from predefined bricks for kubernetes
-> https://kubrix.io
+> kubriX is an open-source Internal Developer Platform (IDP) distribution for Kubernetes, licensed under Apache 2.0 and developed by suXess-it in Austria. It ships Backstage, Argo CD, Kargo, Keycloak, OpenBao, Kyverno, Crossplane and the Grafana stack preintegrated, runs on-premises or in European clouds, and is built for banks, insurers, public sector and other regulated organizations (GDPR, NIS2, DORA).
 
-description: >
-  kubriX transforms scattered cloud-native tools into a cohesive Internal Developer Platform (IDP) 
-  that enables faster, safer, and more efficient software delivery. It brings together open-source 
-  building blocks for delivery, security & compliance, observability, and developer experience into 
-  a consistent and integrated solution.
+kubriX is modular: every component is an upstream Helm chart ("brick") that can be enabled, replaced or extended, and the whole platform lives in the customer's own Git repository and is applied by Argo CD. The platform is organized in four pillars: Enable (developer portal and golden paths), Deliver (GitOps, promotion, virtualization), Secure (identity, policies, scanning, secrets) and Observe (metrics, logs, traces, cost). kubriX comes in three editions: Free (open source), Prime (production subscription with SSO/OIDC across all tools, hub and spoke, HA profiles, security patch releases and 8x5 support) and Select (Prime plus custom add-ons and enterprise GRC).
 
-## Key Features
-- [kubriX platform](https://kubrix.io/): kubriX platform - deliver software faster, with ease
+## Product
+
+- [kubriX homepage](https://kubrix.io/): what kubriX is, who it is for, comparison with DIY and managed PaaS, FAQ
+- [Plans](https://kubrix.io/plans): Free, Prime and Select editions and what each includes
+- [What is kubriX?](https://kubrix.io/docs/overview/what-is-kubrix): overview of the IDP distribution
+- [Architecture](https://kubrix.io/docs/overview/architecture): components and how they fit together
+- [Roadmap](https://kubrix.io/docs/overview/roadmap): planned features
+
+## Getting started
+
+- [Installation](https://kubrix.io/docs/getting_started/installation): installation options and prerequisites
+- [kubriX on a local KinD cluster](https://kubrix.io/docs/getting_started/deploying-kubrix/kind): local demo installation
+- [kubriX playground with GitHub Codespaces](https://kubrix.io/docs/getting_started/deploying-kubrix/github-codespaces): try kubriX in the browser
+- [Quickstart demo stack on Kubernetes](https://kubrix.io/docs/getting_started/deploying-kubrix/quick-start-kubernetes): demo stack on an existing cluster
+- [kubriX on a production cluster](https://kubrix.io/docs/getting_started/deploying-kubrix/production): production installation
+- [Hub & Spoke architecture](https://kubrix.io/docs/getting_started/hub-and-spoke-basics): one management cluster for many workload clusters (Prime)
+- [Upgrade kubriX](https://kubrix.io/docs/getting_started/upgrade-kubrix): upgrading to a new release
+- [kubriX flavor templates](https://kubrix.io/docs/getting_started/kubriX-flavor-templates): predefined platform profiles
+
+## Configuration
+
+- [Configuration structure](https://kubrix.io/docs/configuration/helm-values-structure): layered Helm values files and their priority
+- [Customize kubriX](https://kubrix.io/docs/configuration/customizations): customer overrides and changes
+
+## Security and compliance
+
+- [Kyverno policy integration](https://kubrix.io/docs/integrations/secure/kyverno): policy-as-code guardrails
+- [Centralized RBAC with OIDC](https://kubrix.io/docs/integrations/secure/rbac-oidc): single sign-on and role mapping with Keycloak
+- [kubectl OIDC access](https://kubrix.io/docs/integrations/secure/kubectl-oidc-access): cluster access through Keycloak login, scoped by RBAC
+- [Retrieving secrets from OpenBao](https://kubrix.io/docs/integrations/secure/secrets-management): secrets management without secrets in Git
+- [Secret inventory](https://kubrix.io/docs/integrations/secure/secret-inventory): platform secrets and how they are managed
+- [Backup, recovery and data migration](https://kubrix.io/docs/integrations/secure/backup-recovery-datamigration): backup and restore of platform data
+
+## Delivery and observability
+
+- [Preview environments](https://kubrix.io/docs/integrations/deliver/preview-environments): an environment per pull request
+- [High availability configuration](https://kubrix.io/docs/integrations/deliver/ha-configuration): HA profiles
+- [vCluster options](https://kubrix.io/docs/integrations/deliver/vcluster): isolated virtual clusters
+- [Observability](https://kubrix.io/docs/integrations/observe/overview): metrics, logs and traces setup
+- [Alerting](https://kubrix.io/docs/integrations/observe/alerting): alert configuration and routing
+- [kubriX status dashboards](https://kubrix.io/docs/integrations/observe/kubrix-status-dashboards): platform health at a glance
+
+## User guide
+
+- [User guide](https://kubrix.io/docs/user-guide): working with the platform as an application team
+- [Onboarding teams](https://kubrix.io/docs/user-guide/onboarding-teams): self-service team onboarding
+- [Onboarding applications](https://kubrix.io/docs/user-guide/onboarding-apps): deploying applications through platform ApplicationSets
+- [Promoting changes with Kargo](https://kubrix.io/docs/user-guide/promoting-changes): multi-stage promotion
+- [FAQ](https://kubrix.io/docs/faq/overview): frequently asked questions
 
 ## Blog
-- [Accelerating Internal Developer Platforms with kubriX | kubriX](https://kubrix.io/blog/why-idp-distribution): kubriX is a curated, opinionated, and highly flexible distribution for Internal Developer Platforms (IDPs). But why do platform teams need an IDP distribution in the first place?
-- [Introducing KubriX 4.0 - Scalable, Flexible and Team-Centric Platform Engineering | kubriX](https://kubrix.io/blog/kubriX-4.0-released): We’re thrilled to announce the release of KubriX 4.0 — our most flexible and team‑centric version yet!
-- [kubriX latest oss update issues | kubriX](https://kubrix.io/blog/kubriX-oss-updates-quality-gates): At kubriX, we hold a strong belief in the transformative power of Open Source software. Our commitment goes beyond just using these tools — we actively contribute to the Open Source projects that drive our platform forward.
-- [Introducing KubriX 3.0 - Smarter, Safer, and More Secure Platform Engineering | kubriX](https://kubrix.io/blog/kubriX-3.0-released): We’re thrilled to announce the release of KubriX 3.0 — our most powerful and enterprise-ready version yet!
-- [Announcing KubriX 2.0 – A Major Leap Forward! | kubriX](https://kubrix.io/blog/kubriX-2.0-released): We are thrilled to announce the release of KubriX IDP-Distribution 2.0! Following the successful launch of version 1.0 in January, our February release takes the platform to the next level with game-changing features, enhanced automation, and seamless enterprise integration.
-- [Reduce risks, time and costs with kubriX | kubriX](https://kubrix.io/blog/benefits-idp-distribution-quality-gates): An IDP often consists of several products or opensource projects. Updating those components is one thing your platform team needs to do regularly for several reasons:
-- [Hub & Spoke Architecture (kubriX Prime feature) | kubriX](https://kubrix.io/docs/installation/hub-and-spoke-basics): In topologies where you want a central management cluster operating many workload clusters, we speak of a Hub & Spoke model.
-- [kubriX playground with GitHub Codespaces | kubriX](https://kubrix.io/docs/installation/codespaces): You can create a kubriX playground by starting a GitHub Codespace in your browser. With that you have your own kubriX test environment within minutes without any installations on your local machine.
-- [How to customize kubriX for your needs | kubriX](https://kubrix.io/docs/configuration): Customizing the kubriX stack
-- [User Guide | kubriX](https://kubrix.io/docs/user-guide): Onboard teams and applications
-- [Introducing KubriX 2.1 – Smarter Automation, Stronger Security, Seamless Scaling! | kubriX](https://kubrix.io/blog/kubriX-2.1-released): Just one month after our major KubriX 2.0 release, we’re back with another power-packed upgrade: KubriX IDP-Distribution 2.1 is here!
-- [Treat your platform as a product | kubriX](https://kubrix.io/blog/team-topologies-platform-engineering): Team Topologies gave the platform engineering topic a huge momentum in 2019. And it hasn't lost its popularity since then.
-- [Blog | kubriX](https://kubrix.io/blog): Blog
-- [kubriX platform - released | kubriX](https://kubrix.io/blog/kubrix-platform-release): We're thrilled to announce the official launch of our latest product - kubriX platform!
 
-## Documentation Sets
-- [Quickstart kubriX on a local KinD cluster | kubriX](https://kubrix.io/docs/installation/kind): With this step-by-step guide kubriX with its default stack gets deployed on your local KinD cluster.
-- [Troubleshooting | kubriX](https://kubrix.io/docs/troubleshooting): 
-- [Troubleshooting during Installation | kubriX](https://kubrix.io/docs/troubleshooting/installation-troubleshooting): Keycloak degraded
-- [Onboarding applications | kubriX](https://kubrix.io/docs/user-guide/onboarding-apps): When your team creates applications with some specific conventions which applies to the platform ApplicationSets, then your app is automatically deployed via a platform ApplicationSet and you don't need to deal with any ArgoCD application definitions.
-- [Onboarding teams | kubriX](https://kubrix.io/docs/user-guide/onboarding-teams): New teams can simply onboard themselves by executing the 'team-onboarding' template or by clicking "Choose" in the "Team-Onboarding" template here//backstage.demo.kubrix.cloud/create
-- [Promoting changes with Kargo | kubriX](https://kubrix.io/docs/user-guide/promoting-changes): When you want to make changes to your applications Kubernetes resources you can simply click "View sources" on your components overview page. Use the "umbrella" application and not the stage specific application for this!
-- [kubriX Roadmap | kubriX](https://kubrix.io/docs/roadmap): We are constantly developing kubriX and carefully listen to our customers challenges and requirements.
-- [Onboarding teams and apps | kubriX](https://kubrix.io/docs/user-guide/onboarding-additional-infos): According to the ADR Onboarding teams in a gitops way we are currently working with the approach apps-in-any-namespace and multi-tenant kyverno-policies.
-- [Quickstart demo stack on Kubernetes | kubriX](https://kubrix.io/docs/installation/quick-start-kubernetes): With this step-by-step guide kubriX with its default demo stack gets deployed on your preferred Kubernetes cluster
-- [Overview | kubriX](https://kubrix.io//docs/overview/what-is-kubrix): What is kubriX?
-- [Production installation | kubriX](https://kubrix.io/docs/installation/production): ⚠️ We highly recommend using kubriX-prime for production workload and professional services from suXess-it. Still, you can use kubriX OSS also for small production environments without special security or compliance needs at your own risk.
-- [kubriX-flavor-templates | kubriX](https://kubrix.io/docs/installation/kubriX-flavor-templates): background information
-- [Installation | kubriX](https://kubrix.io/docs/installation): 📦 Introduction
+- [kubriX 8.0.0 - More Self-Service, Less Platform Toil](https://kubrix.io/blog/kubriX-8.0-released)
+- [Why Platform Teams Should Not Spend Days Integrating Security Patches](https://kubrix.io/blog/kubrix-security-patches)
+- [Preview Environments for Faster Pull Request Feedback](https://kubrix.io/blog/kubrix-preview-environments)
+- [kubriX 7.0.0 - Open Source All the Way Down](https://kubrix.io/blog/kubriX-7.0-released)
+- [When 2 CPUs of "Nothing" Turned Into a Deep Mimir Lesson](https://kubrix.io/blog/mimir-store-gateway-high-cpu-troubleshooting)
+- [kubriX 6.0.0 release](https://kubrix.io/blog/kubriX-6.0-released)
+- [Accelerating Internal Developer Platforms with kubriX](https://kubrix.io/blog/why-idp-distribution): why platform teams need an IDP distribution
+- [Reduce risks, time and costs with kubriX](https://kubrix.io/blog/benefits-idp-distribution-quality-gates): quality gates for platform updates
+- [Treat your platform as a product](https://kubrix.io/blog/team-topologies-platform-engineering)
+- [All blog posts](https://kubrix.io/blog)
 
-## Plans
-- [Plans | kubriX](https://kubrix.io/plans): kubriX platform comes in 3 editons: oss, prime and select edition.
+## Press
+
+- [InfoQ: kubriX launches as "out of the box" Internal Developer Platform](https://www.infoq.com/news/2025/08/kubrix-idp/)
+- [The New Stack: KubriX thinks you'll soon regret building your own IDP](https://thenewstack.io/kubrix-thinks-youll-soon-regret-building-your-own-idp/)
+- [ITNEXT: kubriX, your out-of-the-box IDP for Kubernetes](https://itnext.io/kubrix-your-out-of-the-box-internal-developer-platform-idp-for-kubernetes-ba4c2671e6d1)
+
+## Optional
+
+- [Source code on GitHub](https://github.com/suxess-it/kubriX)
+- [YouTube channel](https://www.youtube.com/@kubriXidp)
